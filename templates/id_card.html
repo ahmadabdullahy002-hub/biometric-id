@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Student ID Card | CCUK{% endblock %}
+{% block content %}
+<section class="page-heading print-hide"><span class="eyebrow">DIGITAL IDENTITY CARD</span><h1>Student ID card</h1><p>Approved card record. Use Print to print or save as PDF.</p></section>
+<div class="id-card">
+  <div class="id-card-head"><img src="{{ url_for('static', filename='images/ccuk_logo.jpeg') }}" alt="CCUK logo"><div><strong>CAPITAL CITY UNIVERSITY</strong><span>KANO, NIGERIA</span><small>STUDENT IDENTITY CARD</small></div></div>
+  <div class="id-card-body">
+    <img class="id-photo" src="{{ url_for('uploaded_photo', filename=application.photo_filename) }}" alt="Student photograph">
+    <div class="id-info"><h2>{{ application.full_name }}</h2><p><b>Reg. No:</b> {{ application.reg_number }}</p><p><b>Department:</b> {{ application.department }}</p><p><b>Programme:</b> {{ application.programme }}</p><p><b>Level:</b> {{ application.level }}</p><p><b>Status:</b> ACTIVE</p></div>
+    <div class="id-qr"><img src="{{ url_for('static', filename='qrcodes/' + card.qr_token + '.png') }}" alt="Student QR code"><small>SCAN TO VERIFY</small></div>
+  </div>
+  <div class="id-card-foot"><span>For official university identification</span><span>Issued: {{ card.issued_at[:10] }}</span></div>
+</div>
+<div class="actions center print-hide"><button class="btn primary" onclick="window.print()">Print / Save as PDF</button>{% if admin_view %}<a class="btn light" href="{{ url_for('applications', status='Approved') }}">Back to applications</a>{% endif %}</div>
+{% endblock %}

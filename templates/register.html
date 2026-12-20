@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Student Registration | CCUK{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">STUDENT PORTAL</span><h1>Student registration</h1><p>Enter your details exactly as they appear in the university's official records.</p></section>
+<form class="form-card" method="post" enctype="multipart/form-data">
+  <div class="form-grid">
+    <label>Full name<input name="full_name" required maxlength="100" placeholder="Enter your full name"></label>
+    <label>Registration number<input name="reg_number" required maxlength="30" placeholder="e.g. CCUK/CSC/24/0001"></label>
+    <label>Level<select name="level" required><option value="">Select level</option>{% for level in ['100','200','300','400','500','600'] %}<option>{{ level }}</option>{% endfor %}</select></label>
+    <label>Department<select name="department" required><option value="">Select department</option>{% for d in departments %}<option>{{ d }}</option>{% endfor %}</select></label>
+    <label>Programme<input name="programme" required maxlength="100" placeholder="e.g. B.Sc. Computer Science"></label>
+    <label>Phone number<input name="phone" type="tel" required maxlength="20" placeholder="Enter active phone number"></label>
+    <label class="full">Passport photograph<input name="photo" type="file" accept=".jpg,.jpeg,.png,.webp" required><small>Use a clear passport photograph. Maximum file size: 4 MB.</small></label>
+  </div>
+  <div class="notice">Your application will be marked <strong>Pending</strong> until an administrator verifies your student identity.</div>
+  <button class="btn primary" type="submit">Submit registration</button>
+</form>
+{% endblock %}

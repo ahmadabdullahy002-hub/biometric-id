@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}QR Scanner | CCUK{% endblock %}
+{% block head %}<script src="https://unpkg.com/html5-qrcode"></script>{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">IDENTITY VERIFICATION</span><h1>Scan student QR code</h1><p>Allow camera access, scan the QR code on the student's card, then verify the token.</p></section>
+<section class="form-card scanner-card">
+  <div id="reader"></div>
+  <p id="scan-message" class="muted">Camera scanner is ready. Camera access requires permission and a secure context (HTTPS or localhost).</p>
+  <form method="post" action="{{ url_for('verify') }}" id="verify-form">
+    <div class="form-grid">
+      <label>Access action<select name="direction"><option value="Entry">Record student entrance</option><option value="Exit">Record student exit</option></select></label>
+      <label>Gate / location<input name="gate_name" maxlength="60" value="Main Gate" required></label>
+      <label class="full">Scanned QR token<input id="token" name="token" required placeholder="Scan a QR code or paste a token"></label>
+    </div>
+    <button class="btn primary" type="submit">Verify and record access</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>{% endblock %}

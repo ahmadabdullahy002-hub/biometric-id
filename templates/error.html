@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} | CCUK{% endblock %}
+{% block content %}<section class="page-heading"><span class="eyebrow">SYSTEM MESSAGE</span><h1>{{ code }}</h1><p>{{ message }}</p><a class="btn primary" href="{{ url_for('home') }}">Return home</a></section>{% endblock %}

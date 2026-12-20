@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Applications | CCUK{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">ADMINISTRATION</span><h1>Student applications</h1><p>Review student-submitted information and verify it against official university records.</p></section>
+<div class="filter-row">{% for s in ['All','Pending','Approved','Rejected'] %}<a class="filter {% if selected_status == s %}selected{% endif %}" href="{{ url_for('applications', status=s) }}">{{ s }}</a>{% endfor %}</div>
+<section class="table-card"><div class="table-scroll"><table><thead><tr><th>Student</th><th>Registration no.</th><th>Department</th><th>Programme</th><th>Submitted</th><th>Status</th><th></th></tr></thead><tbody>
+{% for a in applications %}<tr><td>{{ a.full_name }}</td><td>{{ a.reg_number }}</td><td>{{ a.department }}</td><td>{{ a.programme }}</td><td>{{ a.submitted_at[:10] }}</td><td><span class="status {{ a.status|lower }}">{{ a.status }}</span></td><td><a href="{{ url_for('review_application', application_id=a.id) }}">Review</a></td></tr>{% else %}<tr><td colspan="7">No applications found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

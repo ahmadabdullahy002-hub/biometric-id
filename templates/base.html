@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CCUK Identity Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}">
+    <img src="{{ url_for('static', filename='images/ccuk_logo.jpeg') }}" alt="CCUK logo">
+    <span><strong>CAPITAL CITY UNIVERSITY</strong><small>Student Identity Portal</small></span>
+  </a>
+  <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('register') }}">Student Registration</a>
+    <a href="{{ url_for('application_status') }}">Check Status</a>
+    <a href="{{ url_for('sos') }}">SOS</a>
+    {% if session.get('role') == 'admin' %}
+      <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+      <a href="{{ url_for('applications') }}">Applications</a>
+      <a href="{{ url_for('logs') }}">QR Logs</a>
+      <a href="{{ url_for('scanner') }}">Scanner</a>
+      <a href="{{ url_for('access_logs') }}">Attendance</a>
+      <a href="{{ url_for('sos_alerts') }}">SOS Alerts</a>
+    {% elif session.get('role') == 'officer' %}
+      <a href="{{ url_for('scanner') }}">QR Scanner</a>
+    {% endif %}
+    {% if session.get('user_id') %}<a class="nav-cta" href="{{ url_for('logout') }}">Logout</a>
+    {% else %}<a class="nav-cta" href="{{ url_for('login') }}">Staff Login</a>{% endif %}
+  </nav>
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<section class="flash-wrap">{% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}</section>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Capital City University · Student Identity Registration & Verification Prototype · {{ current_year }}</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

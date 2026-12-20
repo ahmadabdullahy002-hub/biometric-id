@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}CCUK | Student Identity Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">CAPITAL CITY UNIVERSITY, KANO</span>
+    <h1>One trusted identity for every student.</h1>
+    <p>Submit your student identity details, track your application and receive your digital university ID after administrator verification.</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ url_for('register') }}">Register as a student</a>
+      <a class="btn light" href="{{ url_for('application_status') }}">Check application status</a>
+    </div>
+  </div>
+  <div class="hero-photo"></div>
+</section>
+<section class="feature-grid">
+  <article class="feature"><div class="feature-icon">01</div><h3>Student registration</h3><p>Submit your name, registration number, programme, department, level, phone number and photograph.</p></article>
+  <article class="feature"><div class="feature-icon">02</div><h3>Administrator review</h3><p>Applications remain pending until an authorised administrator checks the student's identity.</p></article>
+  <article class="feature"><div class="feature-icon">03</div><h3>Digital ID and QR</h3><p>Approved applications receive a printable ID card with a unique QR verification token.</p></article>
+</section>
+<div class="notice"><strong>Important:</strong> Submitting an application does not automatically confirm student status. The university administrator must verify it against official records.</div>
+{% endblock %}

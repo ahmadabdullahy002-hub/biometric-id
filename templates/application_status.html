@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Check Application | CCUK{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">STUDENT PORTAL</span><h1>Check application status</h1><p>Use the registration number and phone number submitted with your application.</p></section>
+<form class="form-card narrow" method="post">
+  <label>Registration number<input name="reg_number" required></label>
+  <label>Phone number<input name="phone" type="tel" required></label>
+  <button class="btn primary" type="submit">Check status</button>
+  {% if application %}
+  <div class="status-panel">
+    <p><strong>{{ application.full_name }}</strong></p>
+    <p>{{ application.reg_number }}</p>
+    <span class="status {{ application.status|lower }}">{{ application.status }}</span>
+    {% if application.admin_note %}<p class="muted">Administrator note: {{ application.admin_note }}</p>{% endif %}
+    {% if application.status == 'Approved' %}<p>Your application is approved. Please contact the university office for your issued ID card or sign in if instructed.</p>{% elif application.status == 'Pending' %}<p>Your application is awaiting administrator verification.</p>{% else %}<p>Your application was not approved. Follow the administrator's note or contact the university office.</p>{% endif %}
+  </div>
+  {% endif %}
+</form>
+{% endblock %}

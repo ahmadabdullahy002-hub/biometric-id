@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Verification Result | CCUK{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">VERIFICATION RESULT</span><h1>Student identity check</h1></section>
+<div class="result-card">
+  <div class="result-mark {{ result|lower }}">{{ '✓' if result == 'Valid' else '!' }}</div>
+  <h2 class="{{ result|lower }}">{{ result }}</h2>
+  {% if student and result == 'Valid' %}
+    <div class="notice"><strong>{{ direction }} recorded</strong> at {{ gate_name }}. This event has been saved to attendance records.</div>
+  {% endif %}
+  {% if student and result != 'Invalid' %}
+    <div class="student-profile compact"><img src="{{ url_for('uploaded_photo', filename=student.photo_filename) }}" alt="Student photograph"><div><h3>{{ student.full_name }}</h3><p>{{ student.reg_number }}</p></div></div>
+    <dl class="details">
+      <dt>Department</dt><dd>{{ student.department }}</dd>
+      <dt>Programme</dt><dd>{{ student.programme }}</dd>
+      <dt>Level</dt><dd>{{ student.level }}</dd>
+      <dt>Card status</dt><dd>{{ student.card_status }}</dd>
+      <dt>Student record</dt><dd>{{ student.student_status }}</dd>
+    </dl>
+    <p class="notice">Compare the photograph and name with the person presenting the card. A copied QR code can still point to a genuine record.</p>
+  {% else %}<p>No matching active student card was found. Do not accept this card based on this scan.</p>{% endif %}
+  <a class="btn primary" href="{{ url_for('scanner') }}">Scan another card</a>
+</div>
+{% endblock %}

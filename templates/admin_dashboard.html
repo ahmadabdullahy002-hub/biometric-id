@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | CCUK{% endblock %}
+{% block content %}
+<section class="dashboard-head"><div><span class="eyebrow">ADMINISTRATION</span><h1>Welcome, {{ session.get('full_name') }}</h1><p>Review applications and manage student identity cards.</p></div><a class="btn primary" href="{{ url_for('applications', status='Pending') }}">Review pending applications</a></section>
+<section class="stats-grid">
+  <div class="stat"><span>Pending applications</span><strong>{{ stats.pending }}</strong></div>
+  <div class="stat"><span>Approved students</span><strong>{{ stats.approved }}</strong></div>
+  <div class="stat"><span>Rejected applications</span><strong>{{ stats.rejected }}</strong></div>
+  <div class="stat"><span>Active ID cards</span><strong>{{ stats.cards }}</strong></div>
+</section>
+<section class="quick-links"><a class="btn primary" href="{{ url_for('scanner') }}">Open QR scanner</a><a class="btn light" href="{{ url_for('access_logs') }}">View entrance / exit records</a><a class="btn light" href="{{ url_for('sos_alerts') }}">View SOS alerts</a></section>
+<section class="table-card"><div class="section-title"><h2>Recent applications</h2><a href="{{ url_for('applications') }}">View all</a></div>
+<div class="table-scroll"><table><thead><tr><th>Student</th><th>Registration no.</th><th>Department</th><th>Status</th><th></th></tr></thead><tbody>
+{% for a in recent %}<tr><td>{{ a.full_name }}</td><td>{{ a.reg_number }}</td><td>{{ a.department }}</td><td><span class="status {{ a.status|lower }}">{{ a.status }}</span></td><td><a href="{{ url_for('review_application', application_id=a.id) }}">Open</a></td></tr>{% else %}<tr><td colspan="5">No applications yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
